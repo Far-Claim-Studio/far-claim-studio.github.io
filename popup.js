@@ -24,3 +24,7 @@ popup.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') show(shown - 1)
   if (e.key === 'ArrowRight') show(shown + 1)
 })
+
+// The way back up only shows once the big picture is out of sight.
+const up = document.querySelector('.totop')
+new IntersectionObserver(([hero]) => { up.hidden = hero.isIntersecting }).observe(document.querySelector('.hero'))
