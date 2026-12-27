@@ -24,6 +24,9 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
 .hero .steam { color: var(--amber); font-weight: 600; }
 @keyframes arrive { from { transform: scale(1.22); filter: brightness(.2); } }
 
+.trailer { display: block; width: 100%; height: auto; margin-top: clamp(28px, 3vw, 48px); border: 1px solid rgb(125 190 220 / .26); background: var(--ink); }
+.trailer:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+
 .plain { margin: var(--gap) 0; }
 .plain > p { max-width: 34em; margin-top: 14px; }
 
