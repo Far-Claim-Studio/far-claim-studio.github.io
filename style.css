@@ -42,6 +42,7 @@ html { scroll-behavior: smooth; }
 
 .plain { margin: var(--gap) 0; }
 .plain > p { max-width: 34em; margin-top: 14px; }
+.plain > .scale { color: var(--dim); }
 
 .needs { display: grid; grid-template-columns: max-content 1fr; gap: 10px clamp(24px, 3vw, 56px); margin: 28px 0 0; }
 .needs dt { color: var(--dim); }
@@ -53,12 +54,16 @@ html { scroll-behavior: smooth; }
 .fleet b { display: block; color: var(--text); font-weight: 600; }
 
 .screens { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 3vw, 48px); margin-bottom: var(--gap); }
-.six { grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3vw, 48px) clamp(16px, 1.8vw, 30px); margin-top: clamp(28px, 3vw, 48px); }
+.cards { grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 3.4vw, 56px) clamp(16px, 1.8vw, 30px); margin-top: clamp(28px, 3vw, 48px); }
+.cards .wide { grid-column: span 2; }
+.screens.cards img { height: clamp(230px, 23vw, 420px); object-fit: cover; }
+.single { grid-template-columns: 1fr; margin-top: clamp(36px, 4vw, 64px); }
+.banner { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 0 75%; margin-bottom: clamp(28px, 3vw, 48px); }
 .screens a { display: block; }
 .screens a:hover img { border-color: var(--teal); }
 .screens img { width: 100%; height: auto; display: block; border: 1px solid rgb(125 190 220 / .26); }
 .screens figcaption { margin-top: 14px; max-width: 32em; color: var(--dim); }
-.screens b { color: var(--text); font-weight: 600; }
+.screens b { display: block; color: var(--text); font-weight: 600; font-size: 1.2em; line-height: 1.3; }
 
 .screens a { cursor: zoom-in; }
 
@@ -69,7 +74,7 @@ dialog[open] { animation: open .22s cubic-bezier(.2, .8, .3, 1); }
 dialog::backdrop { background: rgb(4 7 13 / .88); backdrop-filter: blur(8px); }
 dialog img { display: block; margin: 0 auto; width: min(92vw, calc((100svh - 150px) * 16 / 9)); height: auto; border: 1px solid rgb(116 224 208 / .5); box-shadow: 0 0 90px rgb(116 224 208 / .16); cursor: zoom-out; }
 dialog figcaption { max-width: 92vw; padding: 14px 0 0; color: var(--dim); text-align: center; }
-dialog b { color: var(--text); font-weight: 600; }
+dialog b { display: block; color: var(--text); font-weight: 600; }
 dialog button { position: fixed; z-index: 1; width: 52px; height: 52px; padding: 0 0 5px; border: 1px solid rgb(125 190 220 / .4); background: rgb(9 17 28 / .9); color: var(--text); font: 400 34px/1 Saira, sans-serif; cursor: pointer; }
 dialog button:hover, dialog button:focus-visible { border-color: var(--teal); color: var(--teal); outline: 0; }
 .close { top: 16px; right: 16px; }
@@ -92,12 +97,13 @@ footer { padding: 32px 0 60px; color: var(--dim); font-size: 16px; display: flex
 .credits .plain { margin: clamp(44px, 5vw, 80px) 0; }
 .needs + p { margin-top: 28px; }
 
-@media (max-width: 1000px) { .six { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {
   .page { width: 90%; }
   .hero { height: 88svh; padding-inline: 5%; }
   .hero nav { left: 5%; right: 5%; }
   .screens { grid-template-columns: 1fr; }
+  .cards .wide { grid-column: auto; }
   .quote { grid-template-columns: 1fr; }
   .credits .needs { grid-template-columns: 1fr; gap: 2px; }
   .credits .needs dd { margin-bottom: 14px; }
